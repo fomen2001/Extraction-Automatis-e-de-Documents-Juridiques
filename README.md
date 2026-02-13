@@ -1,51 +1,55 @@
-# Extraction-Automatis-e-de-Documents-Juridiques
-Projet : Pipeline d'Analyse Intelligente de Documents Juridiques
+📑 Pipeline d'Analyse Intelligente de Documents Juridiques
 
-Pour garantir votre recrutement chez INTESCIA, je vous conseille de réaliser ce projet et de le mettre sur votre GitHub. Il simule exactement le défi de SociétéInfo.
+Ce projet simule le défi technologique de SociétéInfo (Groupe INTESCIA) : transformer des documents juridiques hétérogènes et souvent scannés (PDF) en données structurées et exploitables.
 
-🎯 Objectif
+🎯 Objectifs
 
-Créer un outil qui prend un PDF de "Statuts de société" ou un "Procès-verbal" (souvent scanné et mal cadré) et en extrait les informations clés (Dénomination, Capital, Dirigeants, Durée) dans un fichier JSON propre.
+Digitalisation : Convertir des documents complexes (statuts, PV d'AG) en JSON.
+
+Robustesse : Gérer les défauts de scan via le prétraitement d'image.
+
+Sémantique : Utiliser l'IA (LLM) pour extraire le sens plutôt que de simples mots-clés.
 
 🛠️ Stack Technique
 
-Python (Pandas, PyMuPDF)
+Interface : Streamlit (Python).
 
-OCR : PaddleOCR (plus performant que Tesseract pour les tableaux) ou EasyOCR.
+Vision (Pre-processing) : OpenCV (Redressement, Binarisation).
 
-Analyse de Layout : LayoutParser ou détection de contours avec OpenCV.
+Extraction (NLP) : Modèle Gemini 2.5 (Prompt Engineering pour sortie JSON stricte).
 
-Extraction (NLP) :
+Manipulation Data : Pandas, JSON, NumPy.
 
-Option A (Légère) : Spacy avec des règles (EntityRuler).
+🚀 Architecture du Pipeline
 
-Option B (Moderne) : Prompt Engineering avec l'API Mistral ou GPT-4o-mini (Zero-shot extraction).
+Vision par ordinateur :
 
-🚀 Étapes de réalisation
+Deskewing : Calcul de l'angle d'inclinaison pour redresser le texte.
 
-1. Prétraitement (Vision)
+Binarisation : Seuil adaptatif pour éliminer les bruits de fond et ombres du scan.
 
-Convertir les PDF en images haute résolution.
+OCR (Simulation) :
 
-Appliquer un redressement (deskewing) et une binarisation pour améliorer l'OCR.
+Extraction des blocs de texte.
 
-2. OCR & Segmentation
+Extraction Sémantique :
 
-Extraire le texte avec ses coordonnées (Bounding Boxes).
+Envoi du texte brut à un LLM avec une instruction système stricte pour garantir un format JSON valide.
 
-Identifier les blocs de texte (Titre, Paragraphes, Signatures).
+Validation :
 
-3. Extraction de données structurées
+Interface de prévisualisation permettant de comparer visuellement le document et la donnée extraite.
 
-Définir un schéma JSON cible (ex: {"nom_societe": "", "capital_social": 0, "gerant": ""}).
+📦 Installation (Local)
 
-Utiliser un LLM ou un modèle NER pour remplir ce schéma à partir du texte brut extrait.
+Installez les dépendances :
 
-4. Validation & Interface
+pip install streamlit opencv-python numpy pillow requests
 
-Créer un petit script de test qui compare l'extraction avec la vérité terrain (que vous aurez remplie manuellement pour 5-10 documents).
 
-(Optionnel) : Créer une interface Streamlit où l'on dépose le PDF et où le JSON s'affiche à droite.
+Lancez l'application :
 
-Pourquoi ce projet vous fera gagner :
-INTESCIA cherche quelqu'un qui comprend que l'OCR n'est que la première étape. Le vrai défi est la structuration. En montrant que vous savez gérer le "bruit" des scans et produire un JSON valide, vous prouvez que vous êtes prêt pour le poste.
+streamlit run legal_doc_pipeline.py
+
+
+Projet réalisé par Valdes Joel FOMENA TSATSOP dans le cadre de sa candidature pour le Groupe INTESCIA.
